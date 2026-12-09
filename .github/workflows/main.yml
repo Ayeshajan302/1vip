@@ -1,0 +1,27 @@
+name: win 11 + tailscale + Download.bat script
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Tailscale
+        uses: tailscale/github-action@v2
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Run Download.bat
+        run: .\Download.bat
+
+      - name: Upload Downloaded File
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-download
+          path: C:\DownloadedFiles\
